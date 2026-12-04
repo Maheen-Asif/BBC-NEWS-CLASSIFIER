@@ -6,8 +6,8 @@ A multiclass text classification project that predicts the category of an Englis
 | Item | Link |
 |---|---|
 | Dataset source | https://www.kaggle.com/datasets/yufengdev/bbc-text-categorization |
-| GitHub repository | _add your repository link here_ |
-| Live deployed app | _add your Streamlit Community Cloud link here after deployment_ |
+| GitHub repository | https://github.com/Maheen-Asif/BBC-NEWS-CLASSIFIER |
+| Live deployed app | https://bbc-news-classifier-6aubjwjljhqhxa8xqyrhmu.streamlit.app/ |
 
 ## Dataset
 - File: `dataset/bbc_text_500_samples.csv` (500 articles, English)

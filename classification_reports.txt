@@ -1,0 +1,42 @@
+=== Multinomial Naive Bayes ===
+               precision    recall  f1-score   support
+
+     business       1.00      1.00      1.00        20
+entertainment       1.00      0.95      0.97        20
+     politics       0.95      1.00      0.98        20
+        sport       1.00      1.00      1.00        20
+         tech       0.95      0.95      0.95        20
+
+     accuracy                           0.98       100
+    macro avg       0.98      0.98      0.98       100
+ weighted avg       0.98      0.98      0.98       100
+
+
+=== Logistic Regression ===
+               precision    recall  f1-score   support
+
+     business       0.95      1.00      0.98        20
+entertainment       1.00      1.00      1.00        20
+     politics       0.95      1.00      0.98        20
+        sport       1.00      1.00      1.00        20
+         tech       1.00      0.90      0.95        20
+
+     accuracy                           0.98       100
+    macro avg       0.98      0.98      0.98       100
+ weighted avg       0.98      0.98      0.98       100
+
+
+=== SVM (LinearSVC) ===
+               precision    recall  f1-score   support
+
+     business       0.95      1.00      0.98        20
+entertainment       1.00      1.00      1.00        20
+     politics       0.95      1.00      0.98        20
+        sport       1.00      1.00      1.00        20
+         tech       1.00      0.90      0.95        20
+
+     accuracy                           0.98       100
+    macro avg       0.98      0.98      0.98       100
+ weighted avg       0.98      0.98      0.98       100
+
+

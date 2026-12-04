@@ -1,0 +1,213 @@
+
+======================================================================
+STEP 1: DATASET EXPLORATION
+======================================================================
+Input column  : 'text'
+Target column : 'category'
+
+Dataset shape: (500, 2)
+Column names : ['category', 'text']
+
+First 5 records:
+        category                                                                             text
+0          sport  kenteris denies faking road crash greek sprinter kostas kenteris has denied ...
+1       business  uk house prices dip in november uk house prices dipped slightly in november ...
+2          sport  wilkinson to miss ireland match england will have to take on ireland in the ...
+3  entertainment  paraguay novel wins us book prize a novel set in 19th century paraguay has w...
+4  entertainment  bets off after big brother  leak  a bookmaker has stopped taking bets on cel...
+
+Last 5 records:
+          category                                                                             text
+495  entertainment  hobbit picture  four years away  lord of the rings director peter jackson ha...
+496       politics  boris opposes mayor apology ken livingstone should  stick to his guns  and n...
+497          sport  campese berates whingeing england former australian wing david campese has t...
+498           tech  bt boosts its broadband packages british telecom has said it will double the...
+499  entertainment  moreno debut makes oscar mark catalina sandino moreno has joined a rare grou...
+
+Dataset info:
+<class 'pandas.DataFrame'>
+RangeIndex: 500 entries, 0 to 499
+Data columns (total 2 columns):
+ #   Column    Non-Null Count  Dtype
+---  ------    --------------  -----
+ 0   category  500 non-null    str  
+ 1   text      500 non-null    str  
+dtypes: str(2)
+memory usage: 1.1 MB
+
+Data types:
+category    str
+text        str
+dtype: object
+
+Missing values per column:
+category    0
+text        0
+dtype: int64
+
+Duplicate rows (entire record) : 0
+Duplicate texts (text column)  : 0
+Number of unique classes       : 5
+
+Class distribution:
+category
+sport            100
+business         100
+entertainment    100
+tech             100
+politics         100
+Name: count, dtype: int64
+
+Rows removed for missing values/duplicates: 0 (dataset still has 500 rows)
+
+======================================================================
+STEP 2: TEXT CLEANING AND PREPROCESSING
+======================================================================
+Articles that became empty after cleaning: 0
+
+Example (before vs after cleaning):
+ORIGINAL : kenteris denies faking road crash greek sprinter kostas kenteris has denied claims that he faked a motorbike crash to avoid a doping test days before the start of the olympics.  kenteris and fellow sprinter katerina thanou are set to learn if they will face criminal charges this week. part of the in ...
+CLEANED  : kenteris denies faking road crash greek sprinter kostas kenteris denied claim faked motorbike crash avoid doping test day start olympics kenteris fellow sprinter katerina thanou set learn face criminal charge week part investigation centred whether staged crash kenteris insisted accident happened we ...
+
+Average words per article: before = 402.4, after = 217.2
+
+======================================================================
+STEP 4: TRAIN-TEST SPLIT (80% / 20%, stratified)
+======================================================================
+Training samples: 400
+Testing samples : 100
+
+Training class counts:
+category
+sport            80
+politics         80
+business         80
+tech             80
+entertainment    80
+Name: count, dtype: int64
+
+Testing class counts:
+category
+politics         20
+sport            20
+business         20
+entertainment    20
+tech             20
+Name: count, dtype: int64
+
+======================================================================
+STEP 3: TF-IDF VECTORIZATION (fit on training data only)
+======================================================================
+TF-IDF parameters: 5000 max features, ngram_range=(1, 2), min_df=2, max_df=0.95, sublinear_tf=True
+Training matrix shape: (400, 5000)
+Testing matrix shape : (100, 5000)
+
+======================================================================
+STEP 5: MODEL TRAINING
+======================================================================
+Trained: Multinomial Naive Bayes
+Trained: Logistic Regression
+Trained: SVM (LinearSVC)
+
+======================================================================
+STEP 6: MODEL EVALUATION
+======================================================================
+
+--- Multinomial Naive Bayes ---
+Accuracy: 0.9800 | Precision: 0.9805 | Recall: 0.9800 | F1: 0.9800
+               precision    recall  f1-score   support
+
+     business       1.00      1.00      1.00        20
+entertainment       1.00      0.95      0.97        20
+     politics       0.95      1.00      0.98        20
+        sport       1.00      1.00      1.00        20
+         tech       0.95      0.95      0.95        20
+
+     accuracy                           0.98       100
+    macro avg       0.98      0.98      0.98       100
+ weighted avg       0.98      0.98      0.98       100
+
+Confusion matrix (rows = actual, columns = predicted):
+               business  entertainment  politics  sport  tech
+business             20              0         0      0     0
+entertainment         0             19         0      0     1
+politics              0              0        20      0     0
+sport                 0              0         0     20     0
+tech                  0              0         1      0    19
+
+--- Logistic Regression ---
+Accuracy: 0.9800 | Precision: 0.9810 | Recall: 0.9800 | F1: 0.9797
+               precision    recall  f1-score   support
+
+     business       0.95      1.00      0.98        20
+entertainment       1.00      1.00      1.00        20
+     politics       0.95      1.00      0.98        20
+        sport       1.00      1.00      1.00        20
+         tech       1.00      0.90      0.95        20
+
+     accuracy                           0.98       100
+    macro avg       0.98      0.98      0.98       100
+ weighted avg       0.98      0.98      0.98       100
+
+Confusion matrix (rows = actual, columns = predicted):
+               business  entertainment  politics  sport  tech
+business             20              0         0      0     0
+entertainment         0             20         0      0     0
+politics              0              0        20      0     0
+sport                 0              0         0     20     0
+tech                  1              0         1      0    18
+
+--- SVM (LinearSVC) ---
+Accuracy: 0.9800 | Precision: 0.9810 | Recall: 0.9800 | F1: 0.9797
+               precision    recall  f1-score   support
+
+     business       0.95      1.00      0.98        20
+entertainment       1.00      1.00      1.00        20
+     politics       0.95      1.00      0.98        20
+        sport       1.00      1.00      1.00        20
+         tech       1.00      0.90      0.95        20
+
+     accuracy                           0.98       100
+    macro avg       0.98      0.98      0.98       100
+ weighted avg       0.98      0.98      0.98       100
+
+Confusion matrix (rows = actual, columns = predicted):
+               business  entertainment  politics  sport  tech
+business             20              0         0      0     0
+entertainment         0             20         0      0     0
+politics              0              0        20      0     0
+sport                 0              0         0     20     0
+tech                  1              0         1      0    18
+
+======================================================================
+MODEL COMPARISON TABLE
+======================================================================
+                  Model  Accuracy  Precision (weighted)  Recall (weighted)  F1-score (weighted)
+Multinomial Naive Bayes      0.98                0.9805               0.98               0.9800
+    Logistic Regression      0.98                0.9810               0.98               0.9797
+        SVM (LinearSVC)      0.98                0.9810               0.98               0.9797
+
+======================================================================
+STEP 7: BEST MODEL SELECTION AND SAVING
+======================================================================
+Best model (by weighted F1 on test set): Multinomial Naive Bayes
+  Accuracy = 0.9800, Weighted F1 = 0.9800
+Saved model      -> /mnt/user-data/outputs/BBC_News_Classifier/models/best_model.pkl
+Saved vectorizer -> /mnt/user-data/outputs/BBC_News_Classifier/models/tfidf_vectorizer.pkl
+
+Reload check: loaded model gives identical predictions -> True
+Demo prediction: 'The football team won the championship after a late goal in the final match.'
+  -> sport (confidence 98.27%)
+
+DONE. Files created:
+   models/best_model.pkl
+   models/tfidf_vectorizer.pkl
+   models/model_info.json
+   evaluation_results.csv
+   classification_reports.txt
+   visualizations/class_distribution.png
+   visualizations/confusion_matrix_logistic_regression.png
+   visualizations/confusion_matrix_multinomial_naive_bayes.png
+   visualizations/confusion_matrix_svm_linearsvc.png
+   visualizations/model_comparison.png
+   visualizations/text_length_by_category.png

@@ -1,0 +1,10 @@
+{
+  "best_model": "Multinomial Naive Bayes",
+  "classes": [
+    "business",
+    "entertainment",
+    "politics",
+    "sport",
+    "tech"
+  ]
+}
